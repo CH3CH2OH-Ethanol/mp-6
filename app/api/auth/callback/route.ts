@@ -1,5 +1,6 @@
 import {cookies} from "next/headers";
 import {NextResponse} from "next/server";
+import {Profile} from "@/types/profile";
 
 export async function GET(request: Request){
     const url = new URL(request.url);
@@ -56,7 +57,7 @@ export async function GET(request: Request){
     const user = await userResponse.json();
     console.log(user);
 
-    const profile = {
+    const profile: Profile = {
         login: user.login,
         avatar_url: user.avatar_url,
         html_url: user.html_url,

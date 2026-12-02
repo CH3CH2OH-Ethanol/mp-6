@@ -1,14 +1,18 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import ProfileCard from "@/components/ProfileCard";
+import {Suspense} from "react";
+import {Profile} from "@/types/profile";
 
-type Profile = {
-    login: string;
-    name: string | null;
-    avatar_url: string;
-    html_url: string;
-};
+export default function ProfilePage() {
+    return (
+        <Suspense fallback={<p>Loading profile...</p>}>
+            <ProfileContent />
+        </Suspense>
+    );
+}
 
-export default async function ProfilePage() {
+async function ProfileContent() {
     const cookieStore = await cookies();
     const value = cookieStore.get("profile")?.value;
 
@@ -20,25 +24,5 @@ export default async function ProfilePage() {
         Buffer.from(value, "base64url").toString()
     );
 
-    return (
-        <main>
-            <img
-                src={profile.avatar_url}
-                alt="GitHub avatar"
-                width={120}
-                height={120}
-            />
-
-            <h1>{profile.name ?? profile.login}</h1>
-            <p>@{profile.login}</p>
-
-            <a
-                href={profile.html_url}
-                target="_blank"
-                rel="noreferrer"
-            >
-                View GitHub profile
-            </a>
-        </main>
-    );
+    return <ProfileCard profile={profile} />;
 }
